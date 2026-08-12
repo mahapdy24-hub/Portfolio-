@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mahalakshmi | 2nd BCA Portfolio</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&family=Space+Grotesk:wght@400;500;600;700&family=Pacifico&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #7c3aed;
+    --secondary: #ec4899;
+    --accent: #06b6d4;
+    --bg: #09090f;
+    --card: rgba(255,255,255,0.08);
+    --text: #ffffff;
+    --muted: #b8b8c7;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    transition: background 1.5s ease, color 1.5s ease;
+}
+
+/* Animated Background */
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: var(--primary);
+    filter: blur(150px);
+    opacity: 0.25;
+    top: -150px;
+    left: -150px;
+    z-index: -2;
+    transition: background 1.5s ease;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    background: var(--secondary);
+    filter: blur(150px);
+    opacity: 0.2;
+    bottom: -150px;
+    right: -150px;
+    z-index: -2;
+    transition: background 1.5s ease;
+}
+
+/* Navigation */
+
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(9,9,15,0.65);
+    backdrop-filter: blur(15px);
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 800;
+    background: linear-gradient(90deg,var(--primary),var(--secondary),var(--accent));
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+nav ul {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--accent);
+}
+
+/* Hero */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 120px 20px 60px;
+}
+
+.hero-content {
+    max-width: 900px;
+    animation: heroIn 1.3s ease;
+}
+
+@keyframes heroIn {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.profile-circle {
+    width: 145px;
+    height: 145px;
+    margin: auto;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg,var(--primary),var(--secondary),var(--accent));
+    animation: float 4s ease-in-out infinite;
+    box-shadow: 0 0 60px var(--primary);
+}
+
+.profile-circle span {
+    font-size: 55px;
+    font-weight: 800;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+.badge {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 8px 18px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 30px;
+    color: var(--accent);
+    background: rgba(255,255,255,.05);
+}
+
+.hero h1 {
+    font-size: clamp(45px, 8vw, 90px);
+    line-height: 1;
+    margin: 20px 0;
+    font-weight: 800;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg,var(--primary),var(--secondary),var(--accent));
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    max-width: 650px;
+    margin: auto;
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.buttons {
+    margin-top: 35px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 13px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    color: white;
+    border: 1px solid rgba(255,255,255,.2);
+    transition: .4s;
+}
+
+.btn.primary {
+    background: linear-gradient(90deg,var(--primary),var(--secondary));
+    border: none;
+}
+
+.btn:hover {
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: 0 10px 30px rgba(124,58,237,.3);
+}
+
+/* Sections */
+
+section {
+    padding: 100px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-title span {
+    color: var(--accent);
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.section-title h2 {
+    font-size: 45px;
+    margin-top: 10px;
+}
+
+/* About */
+
+.about {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+}
+
+.about p {
+    color: var(--muted);
+    line-height: 2;
+    font-size: 17px;
+}
+
+/* Cards */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.card {
+    padding: 35px;
+    border-radius: 25px;
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,.1);
+    backdrop-filter: blur(15px);
+    transition: .5s;
+}
+
+.card:hover {
+    transform: translateY(-12px);
+    border-color: var(--accent);
+    box-shadow: 0 20px 50px rgba(0,0,0,.3);
+}
+
+.card-icon {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    margin-bottom: 12px;
+    font-size: 22px;
+}
+
+.card p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+/* Skills */
+
+.skills {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    max-width: 900px;
+    margin: auto;
+}
+
+.skill {
+    padding: 12px 22px;
+    border-radius: 30px;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.1);
+    transition: .4s;
+}
+
+.skill:hover {
+    transform: scale(1.1);
+    background: var(--primary);
+}
+
+/* Contact */
+
+.contact {
+    text-align: center;
+}
+
+.contact-box {
+    max-width: 700px;
+    margin: auto;
+    padding: 45px;
+    border-radius: 30px;
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,.1);
+}
+
+.contact-box p {
+    color: var(--muted);
+    margin: 15px 0 25px;
+}
+
+.socials {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.socials a {
+    text-decoration: none;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.08);
+    transition: .3s;
+}
+
+.socials a:hover {
+    background: var(--primary);
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--muted);
+    border-top: 1px solid rgba(255,255,255,.08);
+}
+
+/* Reveal */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: 1s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Mobile */
+
+@media(max-width:800px) {
+
+    nav {
+        padding: 15px 5%;
+    }
+
+    nav ul {
+        display: none;
+    }
+
+    section {
+        padding: 80px 6%;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 50px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .section-title h2 {
+        font-size: 35px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navigation -->
+
+<nav>
+    <div class="logo">Mahalakshmi.</div>
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+
+<!-- Hero -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="profile-circle">
+            <span>M</span>
+        </div>
+
+        <div class="badge">
+            👩‍💻 2nd BCA Student
+        </div>
+
+        <h1>
+            Hi, I'm <span class="gradient-text">Mahalakshmi</span>
+        </h1>
+
+        <p>
+            A passionate Computer Applications student exploring
+            technology, web development and creative digital experiences.
+        </p>
+
+        <div class="buttons">
+            <a href="#about" class="btn primary">Explore My Portfolio</a>
+            <a href="#contact" class="btn">Contact Me</a>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- About -->
+
+<section id="about" class="reveal">
+
+    <div class="section-title">
+        <span>Who I Am</span>
+        <h2>About Me</h2>
+    </div>
+
+    <div class="about">
+
+        <p>
+            Hello! I'm <strong>Mahalakshmi</strong>, currently pursuing my
+            <strong>2nd year Bachelor of Computer Applications (BCA)</strong>.
+            I am interested in technology, programming and web development.
+            I enjoy learning new concepts, building creative projects and
+            improving my technical skills.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- Skills -->
+
+<section id="skills" class="reveal">
+
+    <div class="section-title">
+        <span>My Abilities</span>
+        <h2>Skills</h2>
+    </div>
+
+    <div class="skills">
+
+        <div class="skill">💻 HTML</div>
+        <div class="skill">🎨 CSS</div>
+        <div class="skill">⚡ JavaScript</div>
+        <div class="skill">🐍 Python</div>
+        <div class="skill">☕ Java</div>
+        <div class="skill">🗄️ Database</div>
+        <div class="skill">🌐 Web Development</div>
+        <div class="skill">🧠 Problem Solving</div>
+
+    </div>
+
+</section>
+
+
+<!-- Education -->
+
+<section id="education" class="reveal">
+
+    <div class="section-title">
+        <span>My Journey</span>
+        <h2>Education</h2>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <div class="card-icon">🎓</div>
+
+            <h3>Bachelor of Computer Applications</h3>
+
+            <p>
+                Currently pursuing BCA — 2nd Year.
+                Building a strong foundation in programming,
+                computer applications and web technologies.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-icon">💡</div>
+
+            <h3>Learning & Development</h3>
+
+            <p>
+                Continuously learning modern technologies,
+                coding practices and creative ways to develop
+                useful digital projects.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-icon">🚀</div>
+
+            <h3>Future Goal</h3>
+
+            <p>
+                To become a skilled software developer and
+                create innovative technology solutions.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Contact -->
+
+<section id="contact" class="contact reveal">
+
+    <div class="section-title">
+        <span>Let's Connect</span>
+        <h2>Contact Me</h2>
+    </div>
+
+    <div class="contact-box">
+
+        <h3>Let's build something amazing ✨</h3>
+
+        <p>
+            Feel free to connect with me for projects,
+            learning opportunities or collaborations.
+        </p>
+
+        <div class="socials">
+
+            <!-- Replace these links with your real links -->
+
+            <a href="mailto:yourmail@gmail.com">
+                📧 Email
+            </a>
+
+            <a href="https://github.com/" target="_blank">
+                💻 GitHub
+            </a>
+
+            <a href="https://www.linkedin.com/" target="_blank">
+                🔗 LinkedIn
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Footer -->
+
+<footer>
+
+    © 2026 Mahalakshmi | 2nd BCA
+    <br>
+    Made with ❤️ & Code
+
+</footer>
+
+
+<script>
+
+/* ===============================
+   10 SECOND FONT + COLOR CHANGE
+================================ */
+
+const themes = [
+
+    {
+        primary: "#7c3aed",
+        secondary: "#ec4899",
+        accent: "#06b6d4",
+        bg: "#09090f",
+        font: "'Poppins', sans-serif"
+    },
+
+    {
+        primary: "#2563eb",
+        secondary: "#06b6d4",
+        accent: "#22c55e",
+        bg: "#06101a",
+        font: "'Space Grotesk', sans-serif"
+    },
+
+    {
+        primary: "#f97316",
+        secondary: "#ef4444",
+        accent: "#facc15",
+        bg: "#160b08",
+        font: "'Playfair Display', serif"
+    },
+
+    {
+        primary: "#db2777",
+        secondary: "#9333ea",
+        accent: "#f472b6",
+        bg: "#120713",
+        font: "'Pacifico', cursive"
+    }
+
+];
+
+let themeIndex = 0;
+
+function changeTheme() {
+
+    themeIndex++;
+
+    if (themeIndex >= themes.length) {
+        themeIndex = 0;
+    }
+
+    const theme = themes[themeIndex];
+
+    document.documentElement.style.setProperty(
+        "--primary",
+        theme.primary
+    );
+
+    document.documentElement.style.setProperty(
+        "--secondary",
+        theme.secondary
+    );
+
+    document.documentElement.style.setProperty(
+        "--accent",
+        theme.accent
+    );
+
+    document.documentElement.style.setProperty(
+        "--bg",
+        theme.bg
+    );
+
+    document.body.style.fontFamily = theme.font;
+
+}
+
+/* Change every 10 seconds */
+
+setInterval(changeTheme, 10000);
+
+
+/* ===============================
+   SCROLL REVEAL ANIMATION
+================================ */
+
+const revealElements =
+    document.querySelectorAll(".reveal");
+
+function revealOnScroll() {
+
+    revealElements.forEach(element => {
+
+        const windowHeight =
+            window.innerHeight;
+
+        const elementTop =
+            element.getBoundingClientRect().top;
+
+        if (elementTop < windowHeight - 100) {
+            element.classList.add("active");
+        }
+
+    });
+
+}
+
+window.addEventListener(
+    "scroll",
+    revealOnScroll
+);
+
+revealOnScroll();
+
+
+/* ===============================
+   MOUSE PARALLAX
+================================ */
+
+document.addEventListener("mousemove", e => {
+
+    const x =
+        (e.clientX / window.innerWidth - 0.5) * 15;
+
+    const y =
+        (e.clientY / window.innerHeight - 0.5) * 15;
+
+    const profile =
+        document.querySelector(".profile-circle");
+
+    if (profile) {
+
+        profile.style.transform =
+            `translate(${x}px, ${y}px)`;
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
